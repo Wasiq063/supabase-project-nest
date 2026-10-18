@@ -14,16 +14,177 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      pilot_interest_contacts: {
+        Row: {
+          consent_text_version: string
+          contact_consent: boolean
+          contact_source: string
+          created_at: string
+          email: string | null
+          id: string
+          updated_at: string
+          whatsapp_number: string | null
+        }
+        Insert: {
+          consent_text_version?: string
+          contact_consent: boolean
+          contact_source?: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          updated_at?: string
+          whatsapp_number?: string | null
+        }
+        Update: {
+          consent_text_version?: string
+          contact_consent?: boolean
+          contact_source?: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          updated_at?: string
+          whatsapp_number?: string | null
+        }
+        Relationships: []
+      }
+      prototype_events: {
+        Row: {
+          anonymous_session_id: string
+          created_at: string
+          event_name: string
+          id: string
+          product_id: string | null
+          prototype_version: string
+          updated_at: string
+        }
+        Insert: {
+          anonymous_session_id: string
+          created_at?: string
+          event_name: string
+          id?: string
+          product_id?: string | null
+          prototype_version?: string
+          updated_at?: string
+        }
+        Update: {
+          anonymous_session_id?: string
+          created_at?: string
+          event_name?: string
+          id?: string
+          product_id?: string | null
+          prototype_version?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      validation_responses: {
+        Row: {
+          acceptable_deposit_preference: string | null
+          acceptable_price_band: string
+          created_at: string
+          current_protein_method: string[]
+          id: string
+          intended_purchase_frequency: string
+          main_barriers: string[]
+          main_reason: string | null
+          participant_type: string
+          pickup_preference: string
+          pilot_contact_interest: string
+          preferred_product: string
+          preferred_purchase_model: string
+          prototype_version: string
+          purchase_likelihood_650: string
+          research_source: string
+          reusable_shaker_interest: string
+          trust_requirements: string[]
+          updated_at: string
+          workout_frequency: string
+        }
+        Insert: {
+          acceptable_deposit_preference?: string | null
+          acceptable_price_band: string
+          created_at?: string
+          current_protein_method: string[]
+          id?: string
+          intended_purchase_frequency: string
+          main_barriers: string[]
+          main_reason?: string | null
+          participant_type: string
+          pickup_preference: string
+          pilot_contact_interest: string
+          preferred_product: string
+          preferred_purchase_model: string
+          prototype_version?: string
+          purchase_likelihood_650: string
+          research_source: string
+          reusable_shaker_interest: string
+          trust_requirements: string[]
+          updated_at?: string
+          workout_frequency: string
+        }
+        Update: {
+          acceptable_deposit_preference?: string | null
+          acceptable_price_band?: string
+          created_at?: string
+          current_protein_method?: string[]
+          id?: string
+          intended_purchase_frequency?: string
+          main_barriers?: string[]
+          main_reason?: string | null
+          participant_type?: string
+          pickup_preference?: string
+          pilot_contact_interest?: string
+          preferred_product?: string
+          preferred_purchase_model?: string
+          prototype_version?: string
+          purchase_likelihood_650?: string
+          research_source?: string
+          reusable_shaker_interest?: string
+          trust_requirements?: string[]
+          updated_at?: string
+          workout_frequency?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +311,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
