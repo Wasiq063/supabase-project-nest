@@ -22,10 +22,10 @@ for (const q of questions) {
  const choice = z.string().refine(v => (q.options as readonly string[]).includes(v),'Choose one of the available answers.');
  fields[q.key] = 'multi' in q ? z.array(choice).min(1,'Choose at least one answer.').max('max' in q ? q.max : q.options.length) : q.key === 'acceptable_deposit_preference' ? choice.nullable().optional() : choice;
 }
-fields.main_reason=z.string().max(800).optional();
-fields.website=z.string().max(0).optional();
-export const surveySchema=z.object(fields).superRefine((v,ctx)=>{if(v.reusable_shaker_interest==='Maybe, depending on the deposit' && !v.acceptable_deposit_preference) ctx.addIssue({code:'custom',path:['acceptable_deposit_preference'],message:'Please select a deposit preference.'});});
+fields['main_reason']=z.string().max(800).optional();
+fields['website']=z.string().max(0).optional();
+export const surveySchema=z.object(fields).superRefine((v,ctx)=>{if(v['reusable_shaker_interest']==='Maybe, depending on the deposit' && !v['acceptable_deposit_preference']) ctx.addIssue({code:'custom',path:['acceptable_deposit_preference'],message:'Please select a deposit preference.'});});
 export const contactSchema=z.object({email:z.string().trim().max(254).email().or(z.literal('')),whatsapp_number:z.string().trim().regex(/^\+?[0-9]{7,15}$/).or(z.literal('')),contact_consent:z.literal(true),website:z.string().max(0).optional()}).refine(v=>!!v.email||!!v.whatsapp_number,'Provide a valid email or WhatsApp number.');
 export const eventNames=['landing_view','product_selected','feedback_cta_clicked','feedback_form_started','feedback_form_submitted','pilot_contact_form_started','pilot_contact_submitted'] as const;
-export function visibleQuestions(step:number,answers:Answers){return questions.filter(q=>q.step===step && (q.key!=='acceptable_deposit_preference'||answers.reusable_shaker_interest==='Maybe, depending on the deposit'));}
-export function missingAnswers(step:number,answers:Answers){return visibleQuestions(step,answers).filter(q=>!answers[q.key] || answers[q.key].length===0).map(q=>q.key);}
+export function visibleQuestions(step:number,answers:Answers){return questions.filter(q=>q.step===step && (q.key!=='acceptable_deposit_preference'||answers['reusable_shaker_interest']==='Maybe, depending on the deposit'));}
+export function missingAnswers(step:number,answers:Answers){return visibleQuestions(step,answers).filter(q=>!answers[q.key] || answers[q.key]?.length===0).map(q=>q.key);}

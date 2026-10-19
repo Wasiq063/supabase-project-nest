@@ -18,7 +18,7 @@ export const submitContact=createServerFn({method:'POST'}).inputValidator((v:unk
  const {error}=await publicClient().from('pilot_interest_contacts').insert({email:data.email||null,whatsapp_number:data.whatsapp_number||null,contact_consent:true,consent_text_version:'pilot-consent-v1'});
  if(error)throw new Error(`Could not save trial interest: ${error.message}`);return {saved:true};
 });
-export const recordEvent=createServerFn({method:'POST'}).inputValidator((v:unknown)=>z.object({anonymous_session_id:z.string().uuid(),event_name:z.enum(eventNames),product_id:z.enum(['chocolate','vanilla','creatine']).optional()}).parse(v)).handler(async({data})=>{const {error}=await publicClient().from('prototype_events').insert(data);if(error)throw new Error(error.message);return {saved:true};});
+export const recordEvent=createServerFn({method:'POST'}).inputValidator((v:unknown)=>z.object({anonymous_session_id:z.string().uuid(),event_name:z.enum(eventNames),product_id:z.enum(['chocolate','vanilla','creatine']).optional()}).parse(v)).handler(async({data})=>{const {error}=await publicClient().from('prototype_events').insert({...data,product_id:data.product_id??null});if(error)throw new Error(error.message);return {saved:true};});
 export const getResearch=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
  const {data:allowed,error}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});
  if(error||!allowed)throw new Error('This account is not authorized as a team administrator.');
