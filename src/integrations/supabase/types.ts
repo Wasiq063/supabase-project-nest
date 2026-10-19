@@ -14,6 +14,21 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_users: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       pilot_interest_contacts: {
         Row: {
           consent_text_version: string
@@ -108,17 +123,18 @@ export type Database = {
           created_at: string
           current_protein_method: string[]
           id: string
-          intended_purchase_frequency: string
+          intended_purchase_frequency: string | null
           main_barriers: string[]
           main_reason: string | null
           participant_type: string
-          pickup_preference: string
-          pilot_contact_interest: string
+          pickup_preference: string | null
+          pilot_contact_interest: string | null
           preferred_product: string
           preferred_purchase_model: string
           prototype_version: string
           purchase_likelihood_650: string
-          research_source: string
+          research_source: string | null
+          reusable_shaker_concern: string | null
           reusable_shaker_interest: string
           trust_requirements: string[]
           updated_at: string
@@ -130,17 +146,18 @@ export type Database = {
           created_at?: string
           current_protein_method: string[]
           id?: string
-          intended_purchase_frequency: string
+          intended_purchase_frequency?: string | null
           main_barriers: string[]
           main_reason?: string | null
           participant_type: string
-          pickup_preference: string
-          pilot_contact_interest: string
+          pickup_preference?: string | null
+          pilot_contact_interest?: string | null
           preferred_product: string
           preferred_purchase_model: string
           prototype_version?: string
           purchase_likelihood_650: string
-          research_source: string
+          research_source?: string | null
+          reusable_shaker_concern?: string | null
           reusable_shaker_interest: string
           trust_requirements: string[]
           updated_at?: string
@@ -152,17 +169,18 @@ export type Database = {
           created_at?: string
           current_protein_method?: string[]
           id?: string
-          intended_purchase_frequency?: string
+          intended_purchase_frequency?: string | null
           main_barriers?: string[]
           main_reason?: string | null
           participant_type?: string
-          pickup_preference?: string
-          pilot_contact_interest?: string
+          pickup_preference?: string | null
+          pilot_contact_interest?: string | null
           preferred_product?: string
           preferred_purchase_model?: string
           prototype_version?: string
           purchase_likelihood_650?: string
-          research_source?: string
+          research_source?: string | null
+          reusable_shaker_concern?: string | null
           reusable_shaker_interest?: string
           trust_requirements?: string[]
           updated_at?: string
@@ -182,6 +200,8 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_admin: { Args: never; Returns: boolean }
+      text_array_max_len: { Args: { a: string[]; n: number }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "user"
