@@ -29,6 +29,165 @@ export type Database = {
         }
         Relationships: []
       }
+      customer_order_items: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          product_id: string
+          quantity: number
+          unit_price_max: number
+          unit_price_min: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          product_id: string
+          quantity: number
+          unit_price_max: number
+          unit_price_min: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          product_id?: string
+          quantity?: number
+          unit_price_max?: number
+          unit_price_min?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "customer_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_orders: {
+        Row: {
+          created_at: string
+          delivery_location: string
+          delivery_name: string
+          delivery_phone: string
+          id: string
+          payment_method: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          delivery_location: string
+          delivery_name: string
+          delivery_phone: string
+          id?: string
+          payment_method?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          delivery_location?: string
+          delivery_name?: string
+          delivery_phone?: string
+          id?: string
+          payment_method?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_orders_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "customer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          id: string
+          phone: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          full_name?: string
+          id: string
+          phone?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          id?: string
+          phone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      customer_subscriptions: {
+        Row: {
+          bottles_per_month: number
+          created_at: string
+          delivery_location: string
+          delivery_name: string
+          delivery_phone: string
+          id: string
+          payment_method: string
+          plan_type: string
+          status: string
+          unit_price: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          bottles_per_month: number
+          created_at?: string
+          delivery_location: string
+          delivery_name: string
+          delivery_phone: string
+          id?: string
+          payment_method?: string
+          plan_type: string
+          status?: string
+          unit_price?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          bottles_per_month?: number
+          created_at?: string
+          delivery_location?: string
+          delivery_name?: string
+          delivery_phone?: string
+          id?: string
+          payment_method?: string
+          plan_type?: string
+          status?: string
+          unit_price?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "customer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pilot_interest_contacts: {
         Row: {
           consent_text_version: string
@@ -193,6 +352,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_customer_order: {
+        Args: {
+          p_delivery_location: string
+          p_delivery_name: string
+          p_delivery_phone: string
+          p_items: Json
+        }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -201,6 +369,16 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: never; Returns: boolean }
+      request_customer_subscription: {
+        Args: {
+          p_bottles_per_month: number
+          p_delivery_location: string
+          p_delivery_name: string
+          p_delivery_phone: string
+          p_plan_type: string
+        }
+        Returns: string
+      }
       text_array_max_len: { Args: { a: string[]; n: number }; Returns: boolean }
     }
     Enums: {
