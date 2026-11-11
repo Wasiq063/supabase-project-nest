@@ -361,6 +361,16 @@ export type Database = {
         }
         Returns: string
       }
+      create_customer_order_with_payment: {
+        Args: {
+          p_delivery_location: string
+          p_delivery_name: string
+          p_delivery_phone: string
+          p_items: Json
+          p_payment_method: string
+        }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -375,6 +385,17 @@ export type Database = {
           p_delivery_location: string
           p_delivery_name: string
           p_delivery_phone: string
+          p_plan_type: string
+        }
+        Returns: string
+      }
+      request_customer_subscription_with_payment: {
+        Args: {
+          p_bottles_per_month: number
+          p_delivery_location: string
+          p_delivery_name: string
+          p_delivery_phone: string
+          p_payment_method: string
           p_plan_type: string
         }
         Returns: string

@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Grito ordering architecture
+- Keep the storefront public, gate account pages through a pathless authenticated route, and persist orders and monthly plan requests through authenticated Supabase functions so customer data remains account-scoped.
