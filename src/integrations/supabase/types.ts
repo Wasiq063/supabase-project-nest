@@ -145,6 +145,7 @@ export type Database = {
           id: string
           payment_method: string
           plan_type: string
+          product_id: string
           status: string
           unit_price: number
           updated_at: string
@@ -159,6 +160,7 @@ export type Database = {
           id?: string
           payment_method?: string
           plan_type: string
+          product_id?: string
           status?: string
           unit_price?: number
           updated_at?: string
@@ -173,6 +175,7 @@ export type Database = {
           id?: string
           payment_method?: string
           plan_type?: string
+          product_id?: string
           status?: string
           unit_price?: number
           updated_at?: string
@@ -389,17 +392,30 @@ export type Database = {
         }
         Returns: string
       }
-      request_customer_subscription_with_payment: {
-        Args: {
-          p_bottles_per_month: number
-          p_delivery_location: string
-          p_delivery_name: string
-          p_delivery_phone: string
-          p_payment_method: string
-          p_plan_type: string
-        }
-        Returns: string
-      }
+      request_customer_subscription_with_payment:
+        | {
+            Args: {
+              p_bottles_per_month: number
+              p_delivery_location: string
+              p_delivery_name: string
+              p_delivery_phone: string
+              p_payment_method: string
+              p_plan_type: string
+            }
+            Returns: string
+          }
+        | {
+            Args: {
+              p_bottles_per_month: number
+              p_delivery_location: string
+              p_delivery_name: string
+              p_delivery_phone: string
+              p_payment_method: string
+              p_plan_type: string
+              p_product_id: string
+            }
+            Returns: string
+          }
       text_array_max_len: { Args: { a: string[]; n: number }; Returns: boolean }
     }
     Enums: {
