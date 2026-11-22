@@ -1,4 +1,7 @@
 import { z } from 'zod';
+import chocolateImage from '@/assets/grito-pea-chocolate.jpg';
+import vanillaImage from '@/assets/grito-pea-vanilla.jpg';
+import shakerImage from '@/assets/grito-shaker.jpg';
 
 export const products = [
   {
@@ -6,7 +9,7 @@ export const products = [
     name: 'Pea Protein Shake',
     flavor: 'Chocolate',
     price: 500,
-    image: '/src/assets/grito-pea-chocolate.jpg',
+    image: chocolateImage,
     description: 'A single-serving chocolate shake made with pea protein.',
   },
   {
@@ -14,7 +17,7 @@ export const products = [
     name: 'Pea Protein + Creatine',
     flavor: 'Chocolate',
     price: 570,
-    image: '/src/assets/grito-pea-vanilla.jpg',
+    image: vanillaImage,
     description: 'A single-serving pea-protein shake with creatine.',
   },
   {
@@ -23,7 +26,7 @@ export const products = [
     flavor: 'Equipment',
     priceMin: 600,
     priceMax: 800,
-    image: '/src/assets/grito-shaker.jpg',
+    image: shakerImage,
     description: 'A reusable bottle for your daily routine.',
   },
 ] as const;

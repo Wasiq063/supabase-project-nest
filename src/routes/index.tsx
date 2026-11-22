@@ -1,16 +1,117 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { useEffect,useState } from 'react';
-import { ArrowUpRight,ArrowRight,Check,Menu,X,Package,Blend,RefreshCw,MoveDown } from 'lucide-react';
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { ArrowRight, ArrowUpRight, Check, ShoppingBag, UserRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { FeedbackForm } from '@/features/grito/FeedbackForm';
-import { track } from '@/features/grito/tracking';
-import type { Answers } from '@/features/grito/survey';
-import hero from '@/assets/shake-hero.jpg';
-import chocolate from '@/assets/chocolate.jpg';
-import vanilla from '@/assets/vanilla.jpg';
-import shaker from '@/assets/shaker.jpg';
-export const Route=createFileRoute('/')({head:()=>({meta:[{title:'Grito for Gym — Protein, minus the prep.'},{name:'description',content:'Help shape a student protein-shake concept for Habib University. Explore three concepts and share your feedback. No products are currently sold.'},{property:'og:title',content:'Grito for Gym — Protein, minus the prep.'},{property:'og:description',content:'A campus fitness concept, shaped by you. Explore our shake ideas and share what you would choose.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Index});
-const products=[{id:'chocolate',name:'Chocolate Whey Shake',image:chocolate,description:'A proposed chocolate-flavored, single-serving whey protein shake.',label:'Proposed test price',price:'PKR 650',unit:'/ serving'},{id:'vanilla',name:'Vanilla Whey Shake',image:vanilla,description:'A proposed vanilla-flavored, single-serving whey protein shake.',label:'Proposed test price',price:'PKR 650',unit:'/ serving'},{id:'creatine',name:'Whey + Creatine Option',image:shaker,description:'An option we’re considering for people interested in combining whey protein with creatine.',label:'Concept under testing',price:'Price not finalized',unit:''}] as const;
-function Index(){const [answers,setAnswers]=useState<Answers>({}),[menu,setMenu]=useState(false);useEffect(()=>{track('landing_view');},[]);function go(id:string,feedback=false){setMenu(false);if(feedback){track('feedback_cta_clicked');track('feedback_form_started');}document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}function select(p:typeof products[number]){setAnswers({...answers,preferred_product:p.name});track('product_selected',p.id);go('feedback',true);}
-return <><header className="site-header"><a href="#" className="wordmark" aria-label="Grito for Gym home">grito<span>for gym<span className="brand-dot">.</span></span></a><nav className={menu?'nav open':'nav'}><a href="#concept" onClick={()=>setMenu(false)}>Our Concept</a><a href="#shakes" onClick={()=>setMenu(false)}>Shake Options</a><Button variant="outline" onClick={()=>go('feedback',true)}>Help Us Improve <ArrowUpRight/></Button></nav><Button variant="ghost" size="icon" className="menu-button" aria-label={menu?'Close menu':'Open menu'} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</Button></header><main><section className="hero"><img src={hero} alt="Concept illustration of a chocolate protein shake in a reusable shaker beside gym equipment" width={1536} height={1024} className="hero-image" fetchPriority="high"/><div className="hero-inner"><p className="status"><span/> CONCEPT TEST <span className="status-divider">/</span> HABIB UNIVERSITY</p><p className="eyebrow">A NEW CAMPUS FITNESS CONCEPT</p><h1>Protein,<br/>minus the prep<span className="brand-dot">.</span></h1><p className="hero-copy">Your day is already full. We’re exploring a more convenient way to get a protein shake after your workout, without carrying powder or preparing it yourself.</p><div className="hero-actions"><Button className="large-button" onClick={()=>go('shakes')}>Explore Shake Options <ArrowUpRight/></Button><Button variant="ghost" className="large-button secondary-hero" onClick={()=>go('feedback',true)}>Help Us Validate the Idea <ArrowRight/></Button></div><p className="hero-note"><span/> A student venture in validation. Not yet available to order.</p></div><span className="image-caption">CONCEPT ILLUSTRATION</span><a href="#concept" className="hero-scroll" aria-label="Explore our concept"><MoveDown size={18}/></a></section><section className="concept section-wrap" id="concept"><div className="section-title"><p className="eyebrow">LESS TO CARRY. MORE TO EXPLORE.</p><h2>Your workout is enough work.</h2><p>Your post-workout shake, without the hassle. Premium protein, one serving at a time — a possibility we’re exploring together.</p></div><div className="benefits">{[{Icon:Package,title:'No bulk purchase required',body:'Explore the idea of buying one serving at a time instead of committing to a large tub of protein powder.'},{Icon:Blend,title:'Less preparation',body:'Explore the convenience of a ready-to-consume shake without carrying powder or mixing it yourself.'},{Icon:RefreshCw,title:'A reusable shaker option',body:'We’re considering a reusable shaker model with a refundable deposit. Tell us whether this arrangement would work for you.'}].map(({Icon,title,body},i)=><article key={title}><div className="benefit-icon"><Icon size={22}/><span>0{i+1}</span></div><h3>{title}</h3><p>{body}</p></article>)}</div></section><section className="shake-section" id="shakes"><div className="section-wrap"><div className="section-title row-title"><div><p className="eyebrow">THREE IDEAS. YOUR PREFERENCE.</p><h2>Find your post-workout pick.</h2></div><p>Nothing’s on the menu just yet.<br/>Tell us which concept you’d reach for.</p></div><div className="product-grid">{products.map((p,i)=><article className={`product-card ${answers['preferred_product']===p.name?'chosen':''}`} key={p.id}><div className="product-image"><img src={p.image} alt={`Concept illustration: ${p.id==='creatine'?'plain reusable shaker bottle':p.name}`} width={1024} height={1024} loading="lazy"/><span className="product-number">0{i+1}</span>{answers['preferred_product']===p.name&&<span className="selected-badge"><Check size={14}/> YOUR PICK</span>}</div><div className="product-info"><p className="eyebrow">{p.id==='creatine'?'EXPLORING THE POSSIBILITIES':'THE SINGLE-SERVING CONCEPT'}</p><h3>{p.name}</h3><p className="product-description">{p.description}</p><div className="product-price"><span>{p.price} <small>{p.unit}</small></span><p>{p.label}</p></div><Button variant={i===0?'default':'outline'} onClick={()=>select(p)} className="product-button">{p.id==='creatine'?'Tell Us About This Option':'Choose This Concept'} <ArrowUpRight/></Button></div></article>)}</div><p className="concept-disclaimer">Images are concept illustrations. For the whey + creatine option, the exact formulation, ingredient sourcing, serving information, and price remain to be determined.</p></div></section><section className="section-wrap how-section"><div className="section-title"><p className="eyebrow">A SIMPLER ROUTINE, IN THEORY.</p><h2>How it could come together.</h2></div><div className="how-steps">{[['Choose your shake','Express a preference for a single-serving shake or a proposed combination.'],['Pick a convenient option','Tell us whether you’d prefer a campus pickup point or collection near the gym.'],['Help shape the service','Share your preferences so we can decide whether a pilot is worthwhile.']].map(([title,body],i)=><div key={title}><span>0{i+1}</span><h3>{title}</h3><p>{body}</p></div>)}</div><p className="concept-disclaimer">Pickup arrangements have not been finalized.</p></section><section className="routine-band"><div className="section-wrap routine-inner"><div><p className="eyebrow">FIND YOUR RHYTHM</p><h2>One shake at a time,<br/>or a weekly routine?</h2><p>We’re still deciding how Grito for Gym should work. Tell us which purchasing arrangement would suit you best.</p></div><div className="routine-options">{[['Single serving','Buy one shake when needed.','Individual purchases, whenever I need one'],['3 servings per week','A possible weekly purchasing option.','A possible 3-serving weekly plan'],['5 servings per week','A possible weekly purchasing option.','A possible 5-serving weekly plan'],['Not sure yet','Still exploring the idea.','Not sure']].map(([title,body,value])=><Button variant="outline" className={`routine-option ${answers['preferred_purchase_model']===value?'selected':''}`} key={title} onClick={()=>setAnswers({...answers,preferred_purchase_model:value??'Not sure'})}><span><strong>{title}</strong><small>{body}</small></span>{answers['preferred_purchase_model']===value?<Check/>:<ArrowUpRight/>}</Button>)}<p className="concept-disclaimer">Concepts for feedback only. Weekly prices have not been set.</p></div></div></section><section className="section-wrap reusable-section"><img src={shaker} alt="Concept illustration of a plain reusable shaker bottle" loading="lazy" width={1024} height={1024}/><div><p className="eyebrow">REUSE. RETURN. RETHINK.</p><h2>Would a reusable shaker make your gym routine easier?</h2><p>We’re considering a reusable bottle that customers return after use in exchange for the return of a refundable security deposit, subject to a workable cleaning and sanitation process.</p><div className="shaker-options">{[['Yes, that would work for me.','Yes'],['Maybe, depending on the deposit.','Maybe, depending on the deposit'],['Maybe, depending on hygiene and cleaning.','Maybe, depending on the cleaning process'],['No, I would prefer another arrangement.','No'],["I’m not sure.",'Not sure']].map(([label,value])=><label key={value} className="answer"><input type="radio" name="shaker-preview" checked={answers['reusable_shaker_interest']===value} onChange={()=>setAnswers({...answers,reusable_shaker_interest:value??'Not sure'})}/>{label}</label>)}</div><p className="concept-disclaimer">The deposit and cleaning process are still being explored.</p></div></section><section className="feedback-band" id="feedback"><div className="section-wrap feedback-layout"><div className="feedback-intro"><p className="eyebrow">BUILT AROUND YOUR FEEDBACK</p><h2>A good idea starts<br/>with listening.</h2><p>Would this fit your campus routine? What would make you try it — or think twice? Help us decide what’s worth testing next.</p><div className="feedback-meta"><span>3 SHORT STEPS</span><span>ABOUT 3 MINUTES</span></div><p className="venture-notice">Grito for Gym is an early-stage student venture concept. We are collecting feedback before deciding whether to launch. No products are currently being sold, and submitting this form is not an order.</p></div><FeedbackForm answers={answers} setAnswers={setAnswers}/></div></section></main><footer className="site-footer"><a href="#" className="wordmark">grito<span>for gym<span className="brand-dot">.</span></span></a><p>A student idea. A stronger routine. Shaped by you.</p><span>HABIB UNIVERSITY · KARACHI</span></footer></>;
+import { useCustomerAuth } from '@/features/grito/auth-context';
+import { cartTotals, products, type CartItem, type ProductId } from '@/features/grito/store';
+
+export const Route = createFileRoute('/')({
+  head: () => ({
+    meta: [
+      { title: 'Grito for Gym | Pea Protein Shakes in Karachi' },
+      { name: 'description', content: 'Shop Grito for Gym pea-protein shakes, creatine shakes, and reusable shaker bottles. Order with payment on delivery or choose a monthly plan.' },
+      { property: 'og:title', content: 'Grito for Gym | Pea Protein Shakes' },
+      { property: 'og:description', content: 'Pea-protein shakes for your routine. Shop single servings or explore a monthly plan.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+    ],
+  }),
+  component: Storefront,
+});
+
+function Storefront() {
+  const user = useCustomerAuth();
+  const [items, setItems] = useState<CartItem[]>([]);
+  const [added, setAdded] = useState<ProductId | null>(null);
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem('grito-cart-v1');
+      if (stored) {
+        const parsed: unknown = JSON.parse(stored);
+        if (Array.isArray(parsed)) setItems(parsed as CartItem[]);
+      }
+    } catch {
+      window.localStorage.removeItem('grito-cart-v1');
+    }
+  }, []);
+
+  function addToCart(productId: ProductId) {
+    const next = [...items];
+    const existing = next.find((item) => item.productId === productId);
+    if (existing) existing.quantity += 1;
+    else next.push({ productId, quantity: 1 });
+    setItems(next);
+    window.localStorage.setItem('grito-cart-v1', JSON.stringify(next));
+    setAdded(productId);
+    window.setTimeout(() => setAdded(null), 1600);
+  }
+
+  const quantity = items.reduce((sum, item) => sum + item.quantity, 0);
+  const total = cartTotals(items);
+
+  return (
+    <div className="store-page">
+      <header className="store-header">
+        <Link to="/" className="store-wordmark" aria-label="Grito for Gym home">grito<span>for gym<span className="brand-dot">.</span></span></Link>
+        <nav aria-label="Main navigation" className="store-nav">
+          <a href="#shop">Shop</a>
+          <Link to="/subscribe">Monthly plan</Link>
+          {user ? <Link to="/account" aria-label="My account"><UserRound size={18}/><span>My account</span></Link> : <Link to="/auth" search={{ next: 'account' }}>Sign in</Link>}
+          <Button asChild variant="outline" className="store-cart-button">
+            <Link to="/checkout" aria-label={`View cart, ${quantity} items`}><ShoppingBag size={17}/><span>Cart {quantity > 0 ? `(${quantity})` : ''}</span></Link>
+          </Button>
+        </nav>
+      </header>
+
+      <main>
+        <section className="store-intro">
+          <div className="store-intro-copy">
+            <p className="eyebrow">GRITO FOR GYM · KARACHI</p>
+            <h1>Protein,<br/>minus the prep<span className="brand-dot">.</span></h1>
+            <p>Pea-protein shakes and the essentials for your routine. Choose a single serving or set up a monthly plan.</p>
+            <Button asChild className="store-primary-cta"><a href="#shop">Shop the range <ArrowRight size={17}/></a></Button>
+          </div>
+          <div className="store-intro-image" role="img" aria-label="Chocolate pea-protein shake and reusable shaker bottle" />
+          <div className="store-intro-footer"><span>PLANT-BASED PROTEIN</span><span>PAY ON DELIVERY</span></div>
+        </section>
+
+        <section className="store-range" id="shop">
+          <div className="store-section-heading">
+            <div><p className="eyebrow">THE GRITO RANGE</p><h2>Find your everyday pick.</h2></div>
+            <p>Simple choices. Your delivery details are collected when you check out.</p>
+          </div>
+          <div className="store-product-grid">
+            {products.map((product, index) => (
+              <article className="store-product" key={product.id}>
+                <div className="store-product-photo"><img src={product.image} alt={product.name} width={1024} height={1024} loading="lazy"/><span className="store-product-index">0{index + 1}</span></div>
+                <div className="store-product-details">
+                  <p className="eyebrow">{product.flavor === 'Equipment' ? 'REUSABLE EQUIPMENT' : 'SINGLE-SERVING SHAKE'}</p>
+                  <h3>{product.name}</h3>
+                  <p>{product.description}</p>
+                  <div className="store-product-price">
+                    <strong>{'price' in product ? `PKR ${product.price}` : `PKR ${product.priceMin}–${product.priceMax}`}</strong>
+                    <span>{'price' in product ? 'per bottle' : 'price range per bottle'}</span>
+                  </div>
+                  <Button className="store-add-button" variant={index === 0 ? 'default' : 'outline'} onClick={() => addToCart(product.id)}>
+                    {added === product.id ? <><Check size={16}/> Added to cart</> : <>Add to cart <ArrowUpRight size={16}/></>}
+                  </Button>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="store-price-note">The shaker bottle price is shown as a range while the final price is being confirmed.</p>
+        </section>
+
+        <section className="store-plan-band">
+          <div><p className="eyebrow">A MONTHLY ROUTINE</p><h2>Make a plan that fits.</h2><p>Choose 3 or 5 bottles a week, or set a custom monthly quantity. Subscription bottles are PKR 450 each.</p></div>
+          <Button asChild variant="outline" className="store-plan-link"><Link to="/subscribe">Explore monthly plans <ArrowRight size={17}/></Link></Button>
+        </section>
+
+        <section className="store-bottom-note"><span>PAYMENT ON DELIVERY</span><p>Choose cash or online bank transfer when your order arrives.</p><span>YOUR DETAILS, SAVED ONCE</span><p>Create an account to keep your name and phone ready for future orders.</p></section>
+      </main>
+      <footer className="store-footer"><Link to="/" className="store-wordmark">grito<span>for gym<span className="brand-dot">.</span></span></Link><span>HABIB UNIVERSITY · KARACHI</span></footer>
+      {quantity > 0 && <div className="store-cart-summary"><span>{quantity} item{quantity === 1 ? '' : 's'} · {total.min === total.max ? `PKR ${total.min}` : `PKR ${total.min}–${total.max}`}</span><Button asChild><Link to="/checkout">View cart <ArrowRight size={16}/></Link></Button></div>}
+    </div>
+  );
 }
