@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Grito for Gym" },
-      { name: "description", content: "A student venture exploring convenient protein shakes at Habib University." },
+      { name: "description", content: "Shop Grito for Gym pea-protein shakes, creatine shakes, and reusable shaker bottles in Karachi." },
       { name: "author", content: "Grito for Gym student team" },
       { property: "og:title", content: "Grito for Gym" },
-      { property: "og:description", content: "A student venture exploring convenient protein shakes at Habib University." },
+      { property: "og:description", content: "Pea-protein shakes for your routine. Shop single servings or explore a monthly plan." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       

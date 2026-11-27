@@ -72,7 +72,7 @@ function Storefront() {
             <p>Pea-protein shakes and the essentials for your routine. Choose a single serving or set up a monthly plan.</p>
             <Button asChild className="store-primary-cta"><a href="#shop">Shop the range <ArrowRight size={17}/></a></Button>
           </div>
-          <div className="store-intro-image" role="img" aria-label="Chocolate pea-protein shake and reusable shaker bottle" />
+          <div className="store-intro-image"><img src={products[0].image} alt="Chocolate pea-protein shake and reusable shaker bottle" width={1024} height={1024}/></div>
           <div className="store-intro-footer"><span>PLANT-BASED PROTEIN</span><span>PAY ON DELIVERY</span></div>
         </section>
 

@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 import { useServerFn } from '@tanstack/react-start';
 import { useCustomerAuth } from '@/features/grito/auth-context';
 import { getCustomerAccount, requestCustomerSubscription } from '@/features/grito/store.functions';
-import { monthlyPlanPrice, products, subscriptionPlans, type PaymentMethod } from '@/features/grito/store';
+import { monthlyPlanPrice, subscriptionPlans, type PaymentMethod } from '@/features/grito/store';
 
 export const Route = createFileRoute('/subscribe')({
   head: () => ({ meta: [
@@ -66,8 +66,6 @@ function SubscribePage() {
     finally { setBusy(false); }
   }
 
-  const selectedProduct = products.find((product) => product.id === productId);
-
   if (saved) return <main className="subscribe-page"><header className="account-page-header"><Link to="/" className="store-wordmark">grito<span>for gym<span className="brand-dot">.</span></span></Link><Button asChild variant="ghost"><Link to="/account">My account</Link></Button></header><div className="checkout-confirmation"><span><Check size={24}/></span><p className="eyebrow">PLAN REQUEST SAVED</p><h1>Your monthly plan is on its way.</h1><p>Your request has been saved to your account at PKR 450 per bottle. Payment is due on delivery using your selected method.</p><Button asChild><Link to="/account">View my account <ArrowRight size={17}/></Link></Button></div></main>;
 
   return <main className="subscribe-page">
@@ -79,7 +77,7 @@ function SubscribePage() {
         </section>
         <section className="plan-choice-section"><p className="eyebrow">2 · CHOOSE YOUR SHAKE</p><div className="subscribe-product-options"><label className={productId === 'pea_shake' ? 'selected' : ''}><input type="radio" name="subscription-product" checked={productId === 'pea_shake'} onChange={() => setProductId('pea_shake')}/><span>Pea Protein Shake</span></label><label className={productId === 'pea_creatine_shake' ? 'selected' : ''}><input type="radio" name="subscription-product" checked={productId === 'pea_creatine_shake'} onChange={() => setProductId('pea_creatine_shake')}/><span>Pea Protein + Creatine</span></label></div><p className="subscription-price-summary">{bottles || '0'} bottles × PKR 450 <strong>PKR {monthlyPlanPrice(Number(bottles) || 0)} / month</strong></p></section>
         <section className="plan-choice-section"><p className="eyebrow">3 · DELIVERY DETAILS</p><div className="checkout-form-fields"><div><Label htmlFor="subscription-name">Recipient name</Label><Input id="subscription-name" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} required/></div><div><Label htmlFor="subscription-phone">Phone number</Label><Input id="subscription-phone" type="tel" autoComplete="tel" placeholder="+92…" value={phone} onChange={(event) => setPhone(event.target.value)} required/></div><div className="full-width"><Label htmlFor="subscription-location">Delivery location</Label><textarea id="subscription-location" className="store-textarea" autoComplete="street-address" value={location} onChange={(event) => setLocation(event.target.value)} placeholder="House, street, area, and useful directions" required minLength={5} maxLength={500}/></div></div>
-          <fieldset className="payment-options"><legend>Payment on delivery</legend><label><input type="radio" name="subscription-payment" checked={payment === 'cash_on_delivery'} onChange={() => setPayment('cash_on_delivery')}/><span><strong>Cash</strong><small>Pay cash when your order arrives.</small></span></label><label><input type="radio" name="subscription-payment" checked={payment === 'bank_transfer_on_delivery'} onChange={() => setPayment('bank_transfer_on_delivery')}/><span><strong>Online bank transfer</strong><small>Transfer when your order arrives.</small></span></label></fieldset>
+          <fieldset className="payment-options"><legend>Payment on delivery</legend><label><input type="radio" name="subscription-payment" checked={payment === 'cash_on_delivery'} onChange={() => setPayment('cash_on_delivery')}/><span><strong>Cash</strong><small>Pay cash when your order arrives.</small></span></label><label><input type="radio" name="subscription-payment" checked={payment === 'bank_transfer_on_delivery'} onChange={() => setPayment('bank_transfer_on_delivery')}/><span><strong>Online transfer</strong><small>Transfer when your order arrives.</small></span></label></fieldset>
         </section>
         {!user && <p className="store-signin-note">Sign in or create an account to save this monthly plan. Your choices stay on this page.</p>}{error && <p role="alert" className="store-form-error">{error}</p>}
         {user ? <Button type="submit" className="checkout-submit" disabled={busy}>{busy ? <LoaderCircle className="animate-spin"/> : null}Request monthly plan · PKR {monthlyPlanPrice(Number(bottles) || 0)} / month <ArrowRight size={17}/></Button> : <Button asChild className="checkout-submit"><Link to="/auth" search={{ next: 'subscribe' }}>Sign in to continue <ArrowRight size={17}/></Link></Button>}

@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, LoaderCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,7 +9,7 @@ import { useCustomerAuth } from '@/features/grito/auth-context';
 
 export const Route = createFileRoute('/auth')({
   validateSearch: (search: Record<string, unknown>) => ({
-    next: search.next === 'checkout' || search.next === 'subscribe' ? search.next : 'account' as 'checkout' | 'subscribe' | 'account',
+    next: search['next'] === 'checkout' || search['next'] === 'subscribe' ? search['next'] : 'account' as 'checkout' | 'subscribe' | 'account',
   }),
   head: () => ({ meta: [
     { title: 'Sign in or create an account | Grito for Gym' },
@@ -35,16 +35,15 @@ function AuthPage() {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
-  function continueToDestination() {
+  const continueToDestination = useCallback(() => {
     if (next === 'checkout') void navigate({ to: '/checkout' });
     else if (next === 'subscribe') void navigate({ to: '/subscribe' });
     else void navigate({ to: '/account' });
-  }
+  }, [navigate, next]);
 
-  if (user) {
-    continueToDestination();
-    return null;
-  }
+  useEffect(() => { if (user) continueToDestination(); }, [continueToDestination, user]);
+
+  if (user) return null;
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
