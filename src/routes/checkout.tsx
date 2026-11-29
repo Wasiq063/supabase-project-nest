@@ -8,7 +8,7 @@ import { parsePlanSearch, plans, product, type PlanId } from "@/features/grito/s
 
 export const Route = createFileRoute("/checkout")({
   validateSearch: parsePlanSearch,
-  head: () => ({ meta: [{ title: "Demo selection review | Grito for Gym" }] }),
+  head: () => ({ meta: [{ title: "Demo selection review | protogo" }] }),
   component: CheckoutPreview,
 });
 

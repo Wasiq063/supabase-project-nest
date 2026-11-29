@@ -11,7 +11,7 @@ import { getCustomerAccount, saveCustomerProfile } from "@/features/grito/store.
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/account")({
-  head: () => ({ meta: [{ title: "My account | Grito for Gym" }] }),
+  head: () => ({ meta: [{ title: "My account | protogo" }] }),
   component: AccountPage,
 });
 

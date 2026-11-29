@@ -6,7 +6,7 @@ import { parsePlanSearch, plans, product } from "@/features/grito/store";
 
 export const Route = createFileRoute("/subscribe")({
   validateSearch: parsePlanSearch,
-  head: () => ({ meta: [{ title: "Compare shake plans | Grito for Gym" }] }),
+  head: () => ({ meta: [{ title: "Compare shake plans | protogo" }] }),
   component: SubscribePage,
 });
 

@@ -11,10 +11,10 @@ export function PrototypeLayout({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <header className="store-header">
-        <Link to="/" className="store-wordmark" aria-label="Grito for Gym home">
-          grito{" "}
-          <span>
-            for gym<span className="brand-dot">.</span>
+        <Link to="/" className="store-wordmark" aria-label="protogo home">
+          protogo
+          <span className="brand-dot" aria-hidden="true">
+            .
           </span>
         </Link>
         <nav className="store-nav" aria-label="Main navigation">
@@ -32,7 +32,7 @@ export function PrototypeLayout({ children }: { children: ReactNode }) {
       </main>
 
       <footer className="store-footer">
-        <span>Grito for Gym · Student concept in Karachi</span>
+        <span>protogo · Student concept in Karachi</span>
         <Link to={user ? "/account" : "/auth"}>
           {user ? "My account" : "Existing account sign-in"}
         </Link>

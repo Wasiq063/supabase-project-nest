@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_authenticated/admin/orders")({
     }
   },
   loader: () => readOneTimeDemo(),
-  head: () => ({ meta: [{ title: "Admin demo | Grito for Gym" }] }),
+  head: () => ({ meta: [{ title: "Admin demo | protogo" }] }),
   component: AdminDemo,
 });
 

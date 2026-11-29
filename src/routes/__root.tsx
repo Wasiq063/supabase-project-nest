@@ -80,14 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Grito for Gym | Campus shake pickup concept" },
+      { title: "protogo | Campus shake pickup concept" },
       {
         name: "description",
         content:
           "Explore a proposed brown rice protein shake pickup service for Habib University students in Karachi. Live ordering is unavailable.",
       },
-      { name: "author", content: "Grito for Gym student team" },
-      { property: "og:title", content: "Grito for Gym" },
+      { name: "author", content: "protogo student team" },
+      { property: "og:title", content: "protogo" },
       {
         property: "og:description",
         content:

@@ -1,4 +1,4 @@
-# Grito for Gym
+# protogo
 
 - [x] Demonstrate the proposed single shake, weekly subscription, and the two shaker policies.
 - [x] Demonstrate one-time completion and the same-tab admin preview without live checkout.

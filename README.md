@@ -1,6 +1,6 @@
-# Grito for Gym
+# protogo
 
-Grito for Gym proposes brown rice protein shake pickup near the Habib University
+protogo proposes brown rice protein shake pickup near the Habib University
 gym in Karachi at **PKR 300 per shake**, an experimental pilot price.
 The founders plan to test one 5 lb tub and learn from the first 20–30 paid
 shakes once university authorization, preparation testing, and operating

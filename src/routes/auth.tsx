@@ -19,7 +19,7 @@ export const Route = createFileRoute("/auth")({
     if (search.next === "checkout") throw redirect({ to: "/checkout" });
     if (search.next === "subscribe") throw redirect({ to: "/subscribe" });
   },
-  head: () => ({ meta: [{ title: "Existing account sign-in | Grito for Gym" }] }),
+  head: () => ({ meta: [{ title: "Existing account sign-in | protogo" }] }),
   component: AuthPage,
 });
 
@@ -63,7 +63,7 @@ function AuthPage() {
         <header className="store-flow-heading">
           <h1>Existing account sign-in</h1>
           <p>
-            You can explore the Grito for Gym prototype as a guest. Live ordering and new account
+            You can explore the protogo prototype as a guest. Live ordering and new account
             registration are unavailable.
           </p>
         </header>

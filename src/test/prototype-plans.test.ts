@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parsePlanSearch, plans, product } from "@/features/grito/store";
 
-describe("Grito prototype plans", () => {
+describe("protogo prototype plans", () => {
   it("describes the proposed brown rice formulation and unverified powder portion", () => {
     expect(product.name).toBe("Brown rice protein shake");
     expect(product.supplier).toBe("Jacked Nutrition");
