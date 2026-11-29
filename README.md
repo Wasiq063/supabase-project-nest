@@ -1,7 +1,9 @@
-# Supabase Project Nest
+# Grito for Gym
 
-Following are the Supabase details so the project data lives on my supabase 
-and following the project details u need to build
+Grito for Gym is a student concept for brown rice protein shake pickup at Habib
+University, Karachi. The public prototype compares the proposed one-time and
+weekly options and ends at a demo review. It accepts no orders, payments,
+reservations, or expressions of interest.
 
 This project was built with [Lovable](https://lovable.dev).
 
@@ -17,18 +19,24 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
-Prefer working locally? You need Node.js and Bun — [install Node.js with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Install dependencies from the committed Bun lockfile and start the local server.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-bun install
-bun run dev
+bun install --frozen-lockfile
+npm run dev
 ```
+
+The pitch path runs without Supabase credentials. Start at `/`, compare both
+shaker policies at `/subscribe`, and open the demo review at `/checkout`.
+For optional access to existing accounts, copy `.env.example` to `.env` and
+configure the project URLs and publishable key. Keep service-role keys out of
+client variables and version control.
+
+Run `npm run test`, `npm run lint`, and `npm run build` to verify changes.
 
 ## Deploy to GitHub Pages
 
-GitHub Pages serves static files only. This app builds in TanStack Start SPA mode and sends data requests directly to Supabase using the public publishable key. Customer profile, order, and plan operations remain protected by Supabase authentication, RLS, and the existing database RPCs.
+GitHub Pages serves static files only. This app builds in TanStack Start SPA mode and sends data requests directly to Supabase using the public publishable key. Existing customer profiles remain protected by Supabase authentication and row-level security.
 
 1. In GitHub, open **Settings → Secrets and variables → Actions → Variables** and add:
    - `VITE_SUPABASE_URL`: your Supabase project URL.

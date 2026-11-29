@@ -40,7 +40,7 @@ jobs:
         run: bun run build
 
       - name: Add GitHub Pages SPA fallback
-        run: cp dist/client/index.html dist/client/404.html
+        run: cp .output/public/index.html .output/public/404.html
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -48,7 +48,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: .output/public
 
   deploy:
     environment:

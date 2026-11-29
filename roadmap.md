@@ -1,4 +1,7 @@
 # Grito for Gym
-- [x] Build the public product storefront, persistent cart, signup/sign-in, checkout, account, and subscription request flow.
-- [x] Verify product and subscription prices, validation, public ordering navigation, custom-plan totals, and desktop/mobile layout.
-- [ ] Verify a signed-in order and account-owned history end to end; blocked because this connected Supabase project is external and provides no test session.
+
+- [x] Demonstrate the proposed single shake, weekly subscription, and the two shaker policies.
+- [x] Show a demo review without live checkout.
+- [ ] Confirm university authorization and the pickup arrangements.
+- [ ] Verify the Jacked Nutrition label and test preparation and taste.
+- [ ] Decide weekly serving count and pricing, shaker fees or deposits, and return, replacement, and cleaning terms.
