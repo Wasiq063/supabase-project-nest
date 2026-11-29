@@ -17,11 +17,26 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Prefer working locally? You need Node.js and Bun — [install Node.js with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
 git clone <this-repository-url>
 cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
+
+## Deploy to GitHub Pages
+
+GitHub Pages serves static files only. This app builds in TanStack Start SPA mode and sends data requests directly to Supabase using the public publishable key. Customer profile, order, and plan operations remain protected by Supabase authentication, RLS, and the existing database RPCs.
+
+1. In GitHub, open **Settings → Secrets and variables → Actions → Variables** and add:
+   - `VITE_SUPABASE_URL`: your Supabase project URL.
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`: your Supabase publishable (or legacy anon) key. Never use a service-role key here.
+2. In **Settings → Pages**, set the source to **GitHub Actions**.
+3. Push to `main` or run **Deploy to GitHub Pages** from the repository’s **Actions** tab. The workflow builds the app and deploys it automatically.
+4. In Supabase, open **Authentication → URL Configuration** and allow the deployed Pages URL for redirects. For this repository, add `https://wasiq063.github.io/supabase-project-nest/` to the redirect URLs and use it as the site URL if this is the primary deployment.
+
+The workflow configures the repository subpath and a fallback page so direct links and browser refreshes work on GitHub Pages. If using a custom domain, add a repository Actions variable named `VITE_BASE_PATH` with the value `/`.
+
+The local `.env` file is not uploaded to GitHub Pages. Add the public Supabase values as the Actions variables above; do not commit `.env` or expose any service-role key.

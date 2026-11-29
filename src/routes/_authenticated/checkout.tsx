@@ -4,7 +4,6 @@ import { ArrowLeft, ArrowRight, Check, LoaderCircle, Minus, Plus, ShoppingBag } 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useServerFn } from '@tanstack/react-start';
 import { createCustomerOrder, getCustomerAccount } from '@/features/grito/store.functions';
 import { cartTotals, deliverySchema, products, type CartItem, type PaymentMethod, type ProductId } from '@/features/grito/store';
 
@@ -32,8 +31,6 @@ function readCart(): CartItem[] {
 
 function CheckoutPage() {
   const navigate = useNavigate();
-  const createOrder = useServerFn(createCustomerOrder);
-  const getAccount = useServerFn(getCustomerAccount);
   const [items, setItems] = useState<CartItem[]>([]);
   const [cartReady, setCartReady] = useState(false);
   const [name, setName] = useState('');
@@ -49,13 +46,13 @@ function CheckoutPage() {
     setItems(readCart());
     setCartReady(true);
     let active = true;
-    void getAccount().then((account) => {
+    void getCustomerAccount().then((account) => {
       if (!active) return;
       setName(account.profile?.full_name ?? '');
       setPhone(account.profile?.phone ?? '');
     }).catch(() => undefined);
     return () => { active = false; };
-  }, [getAccount]);
+  }, []);
 
   function changeQuantity(productId: ProductId, delta: number) {
     const next = items.map((item) => item.productId === productId ? { ...item, quantity: Math.min(30, item.quantity + delta) } : item).filter((item) => item.quantity > 0);
@@ -70,7 +67,7 @@ function CheckoutPage() {
     if (items.length === 0) { setError('Add at least one item before placing your order.'); return; }
     setBusy(true);
     try {
-      await createOrder({ data: { ...parsed.data, items } });
+      await createCustomerOrder({ ...parsed.data, items });
       window.localStorage.removeItem('grito-cart-v1');
       setOrderPlaced(true);
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'We could not place your order. Please try again.'); }

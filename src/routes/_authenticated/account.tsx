@@ -8,7 +8,6 @@ import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import { useCustomerAuth } from '@/features/grito/auth-context';
 import { getCustomerAccount, saveCustomerProfile } from '@/features/grito/store.functions';
-import { useServerFn } from '@tanstack/react-start';
 import { products } from '@/features/grito/store';
 
 export const Route = createFileRoute('/_authenticated/account')({
@@ -27,9 +26,7 @@ function AccountPage() {
   const user = useCustomerAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const getAccount = useServerFn(getCustomerAccount);
-  const updateProfile = useServerFn(saveCustomerProfile);
-  const [account, setAccount] = useState<Awaited<ReturnType<typeof getAccount>> | null>(null);
+  const [account, setAccount] = useState<Awaited<ReturnType<typeof getCustomerAccount>> | null>(null);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [busy, setBusy] = useState(false);
@@ -38,18 +35,18 @@ function AccountPage() {
 
   useEffect(() => {
     let active = true;
-    void getAccount().then((data) => {
+    void getCustomerAccount().then((data) => {
       if (!active) return;
       setAccount(data);
       setFullName(data.profile?.full_name ?? '');
       setPhone(data.profile?.phone ?? '');
     }).catch(() => { if (active) setError('Your account details could not be loaded. Please refresh and try again.'); });
     return () => { active = false; };
-  }, [getAccount]);
+  }, []);
 
   async function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setError(''); setNotice('');
-    try { await updateProfile({ data: { fullName, phone } }); setNotice('Your details are saved.'); }
+    try { await saveCustomerProfile({ fullName, phone }); setNotice('Your details are saved.'); }
     catch { setError('Could not save your details. Check your name and phone number.'); }
     finally { setBusy(false); }
   }

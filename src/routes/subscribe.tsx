@@ -4,7 +4,6 @@ import { ArrowLeft, ArrowRight, Check, LoaderCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useServerFn } from '@tanstack/react-start';
 import { useCustomerAuth } from '@/features/grito/auth-context';
 import { getCustomerAccount, requestCustomerSubscription } from '@/features/grito/store.functions';
 import { monthlyPlanPrice, subscriptionPlans, type PaymentMethod } from '@/features/grito/store';
@@ -23,8 +22,6 @@ export const Route = createFileRoute('/subscribe')({
 
 function SubscribePage() {
   const user = useCustomerAuth();
-  const submitSubscription = useServerFn(requestCustomerSubscription);
-  const getAccount = useServerFn(getCustomerAccount);
   const [planType, setPlanType] = useState<'three_per_week' | 'five_per_week' | 'custom'>('three_per_week');
   const [bottles, setBottles] = useState('12');
   const [productId, setProductId] = useState<'pea_shake' | 'pea_creatine_shake'>('pea_shake');
@@ -40,11 +37,11 @@ function SubscribePage() {
   useEffect(() => {
     if (!user) return;
     let active = true;
-    void getAccount().then((account) => {
+    void getCustomerAccount().then((account) => {
       if (active) { setName(account.profile?.full_name ?? ''); setPhone(account.profile?.phone ?? ''); }
     }).catch(() => undefined);
     return () => { active = false; };
-  }, [getAccount, user]);
+  }, [user]);
 
   function selectPlan(value: 'three_per_week' | 'five_per_week' | 'custom') {
     setPlanType(value);
@@ -60,7 +57,7 @@ function SubscribePage() {
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 180) { setError('Choose a monthly quantity from 1 to 180 bottles.'); return; }
     setError(''); setBusy(true);
     try {
-      await submitSubscription({ data: { planType, bottlesPerMonth: quantity, productId, deliveryName: name, deliveryPhone: phone, deliveryLocation: location, paymentMethod: payment } });
+      await requestCustomerSubscription({ planType, bottlesPerMonth: quantity, productId, deliveryName: name, deliveryPhone: phone, deliveryLocation: location, paymentMethod: payment });
       setSaved(true);
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'We could not save this plan. Please try again.'); }
     finally { setBusy(false); }

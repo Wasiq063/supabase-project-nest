@@ -63,7 +63,7 @@ function AuthPage() {
         const { data, error: signupError } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { emailRedirectTo: window.location.origin, data: { full_name: name.trim(), phone: phone.trim() } },
+          options: { emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`, data: { full_name: name.trim(), phone: phone.trim() } },
         });
         if (signupError) throw signupError;
         if (data.session) continueToDestination();
