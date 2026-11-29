@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-29T14:20:19.074Z",
+        "reason": "Codex: Inter is the existing Grito typeface in both the root font import and the stylesheet. The pitch refinement preserves the original branding."
+      }
+    ]
+  }
+}
