@@ -504,6 +504,17 @@ input:focus-visible {
   margin-top: 1.25rem;
 }
 
+.store-flow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.store-flow-actions > * {
+  min-height: 44px;
+}
+
 .account-form {
   display: grid;
   gap: 1rem;

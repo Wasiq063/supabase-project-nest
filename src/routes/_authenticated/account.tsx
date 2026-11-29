@@ -1,11 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { LoaderCircle, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PrototypeLayout } from "@/features/grito/PrototypeLayout";
+import { canViewAdminDemo } from "@/features/grito/demo-completion";
 import { getCustomerAccount, saveCustomerProfile } from "@/features/grito/store.functions";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -15,8 +16,13 @@ export const Route = createFileRoute("/_authenticated/account")({
 });
 
 function AccountPage() {
+  const { customer } = Route.useRouteContext();
   const queryClient = useQueryClient();
   const navigate = Route.useNavigate();
+  const admin = useQuery({
+    queryKey: ["grito-admin-demo", customer.id],
+    queryFn: () => canViewAdminDemo(customer.id),
+  });
   const [loaded, setLoaded] = useState(false);
   const [loading, setLoading] = useState(true);
   const [fullName, setFullName] = useState("");
@@ -144,14 +150,16 @@ function AccountPage() {
             {notice}
           </p>
         )}
-        <Button
-          variant="outline"
-          className="store-flow-cta"
-          disabled={signingOut || saving}
-          onClick={signOut}
-        >
-          <LogOut aria-hidden="true" size={16} /> {signingOut ? "Signing out…" : "Sign out"}
-        </Button>
+        <div className="store-flow-actions">
+          {admin.data && (
+            <Button asChild>
+              <Link to="/admin/orders">Admin demo</Link>
+            </Button>
+          )}
+          <Button variant="outline" disabled={signingOut || saving} onClick={signOut}>
+            <LogOut aria-hidden="true" size={16} /> {signingOut ? "Signing out…" : "Sign out"}
+          </Button>
+        </div>
       </div>
     </PrototypeLayout>
   );

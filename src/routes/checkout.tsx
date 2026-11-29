@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PrototypeLayout } from "@/features/grito/PrototypeLayout";
-import { parsePlanSearch, plans, product } from "@/features/grito/store";
+import { completeOneTimeDemo } from "@/features/grito/demo-completion";
+import { parsePlanSearch, plans, product, type PlanId } from "@/features/grito/store";
 
 export const Route = createFileRoute("/checkout")({
   validateSearch: parsePlanSearch,
@@ -23,8 +25,7 @@ function CheckoutPreview() {
         <header className="store-flow-heading">
           <h1>Demo selection review</h1>
           <p>
-            This is the last step of the prototype. Live checkout, payment, and pickup reservations
-            are unavailable.
+            Review the proposed plan and shaker terms. No live payment or order has been placed.
           </p>
         </header>
 
@@ -46,11 +47,7 @@ function CheckoutPreview() {
                 </div>
               </dl>
             </section>
-            <Button asChild variant="outline" className="store-flow-cta">
-              <Link to="/subscribe" search={{ plan }}>
-                Change selection <ArrowRight aria-hidden="true" size={16} />
-              </Link>
-            </Button>
+            {plan && <ReviewActions key={plan} plan={plan} />}
           </>
         ) : (
           <>
@@ -66,5 +63,41 @@ function CheckoutPreview() {
         )}
       </div>
     </PrototypeLayout>
+  );
+}
+
+function ReviewActions({ plan }: { plan: PlanId }) {
+  const [recorded, setRecorded] = useState<boolean | null>(null);
+
+  return (
+    <>
+      <div aria-live="polite">
+        {recorded !== null && (
+          <section className="store-flow-note">
+            <h2>Demo complete</h2>
+            <p>
+              {recorded
+                ? "The admin demo can display this simulated selection in the same browser tab."
+                : "This browser could not retain the simulated selection for the admin demo."}
+            </p>
+          </section>
+        )}
+      </div>
+      {plan === "weekly" && (
+        <p className="store-flow-note">The weekly plan is available to preview only.</p>
+      )}
+      <div className="store-flow-actions">
+        {plan === "one-time" && recorded === null && (
+          <Button onClick={() => setRecorded(completeOneTimeDemo())}>
+            Complete demo <ArrowRight aria-hidden="true" size={16} />
+          </Button>
+        )}
+        <Button asChild variant="outline">
+          <Link to="/subscribe" search={{ plan }}>
+            Change selection
+          </Link>
+        </Button>
+      </div>
+    </>
   );
 }

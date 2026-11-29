@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_authenticated")({
       const {
         data: { user },
       } = await supabase.auth.getUser();
-      if (user) return;
+      if (user) return { customer: user };
     }
     throw redirect({ to: "/auth" });
   },

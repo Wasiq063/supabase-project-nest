@@ -1,13 +1,14 @@
 # Grito for Gym
 
-Grito for Gym is a student concept for brown rice protein shake pickup at Habib
-University, Karachi. The public prototype compares the proposed one-time and
-weekly options and ends at a demo review. It accepts no orders, payments,
-reservations, or expressions of interest.
+Grito for Gym proposes brown rice protein shake pickup near the Habib University
+gym in Karachi at **PKR 300 per shake**, an experimental pilot price.
+The founders plan to test one 5 lb tub and learn from the first 20–30 paid
+shakes once university authorization, preparation testing, and operating
+arrangements are in place. The product has yet to be prepared, tasted, or sold.
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://supabase-project-nest.lovable.app
+**Deployed prototype**: https://wasiq063.github.io/supabase-project-nest/
 
 ## Build with Lovable
 
@@ -26,11 +27,16 @@ bun install --frozen-lockfile
 npm run dev
 ```
 
-The pitch path runs without Supabase credentials. Start at `/`, compare both
-shaker policies at `/subscribe`, and open the demo review at `/checkout`.
-For optional access to existing accounts, copy `.env.example` to `.env` and
-configure the project URLs and publishable key. Keep service-role keys out of
-client variables and version control.
+Guests can compare shaker policies at `/subscribe` and review either choice at
+`/checkout`. The one-time flow includes a simulated completion. Live orders,
+payments, reservations, and fulfillment are unavailable. The weekly plan is
+available to explore while its price and schedule are undecided.
+
+The demo keeps only its latest completion time in the current browser tab.
+A signed-in account with the existing Supabase `admin` role can see it under
+**My account → Admin demo** in that tab. Configure `.env` from `.env.example`
+for optional account access. Keep service-role keys out of client variables
+and version control.
 
 Run `npm run test`, `npm run lint`, and `npm run build` to verify changes.
 

@@ -13,4 +13,4 @@
 
 ## Grito ordering architecture
 
-- Keep the prototype public and gate existing account pages through a pathless authenticated route. Checkout and plan review are demo-only. Any future transactional flow must use authenticated Supabase functions with account-scoped data.
+- Keep plan exploration and demo review public, and gate account and admin pages through a pathless authenticated route. Demo completion stays in the browser tab. Any future transactional flow must use authenticated Supabase functions with account-scoped data.

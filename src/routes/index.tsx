@@ -19,8 +19,8 @@ function Storefront() {
             <br className="store-hero-break" /> the prep<span className="brand-dot">.</span>
           </h1>
           <p>
-            A proposed brown rice protein shake pickup service for students at Habib University,
-            Karachi.
+            A proposed brown rice protein shake for Habib University students, with pickup near the
+            campus gym in Karachi. One serving without the upfront cost of a full protein tub.
           </p>
           <p className="store-prototype-note">
             <strong>Concept prototype.</strong> Live ordering is unavailable. University
@@ -51,7 +51,8 @@ function Storefront() {
           <h2 id="product-title">{product.name}</h2>
           <p>
             The team has yet to prepare, taste, or sell this shake. There are no confirmed paying
-            customers.
+            customers. The proposed one-tub pilot would test the first 20–30 paid shakes after
+            university approval.
           </p>
         </div>
         <dl className="store-product-facts">
@@ -70,7 +71,7 @@ function Storefront() {
         </dl>
         <div className="store-product-actions">
           <p>
-            <strong>{product.price}</strong> proposed per single shake
+            <strong>{product.price}</strong> — {product.priceContext}
           </p>
           <Button asChild variant="outline">
             <Link to="/subscribe" search={{ plan: "one-time" }}>
@@ -82,7 +83,7 @@ function Storefront() {
 
       <section className="store-plan-band">
         <div>
-          <h2>Take the shaker home with a weekly plan.</h2>
+          <h2>Weekly subscribers may take a shaker home.</h2>
           <p>{plans.weekly.price}.</p>
         </div>
         <Button asChild variant="outline" className="store-plan-link">
