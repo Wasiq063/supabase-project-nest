@@ -1,7 +1,9 @@
-# Supabase Project Nest
+# Grito for Gym
 
-Following are the Supabase details so the project data lives on my supabase 
-and following the project details u need to build
+Grito for Gym is a student concept for brown rice protein shake pickup at Habib
+University, Karachi. The public prototype compares the proposed one-time and
+weekly options and ends at a demo review. It accepts no orders, payments,
+reservations, or expressions of interest.
 
 This project was built with [Lovable](https://lovable.dev).
 
@@ -17,11 +19,17 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Install dependencies from the committed Bun lockfile and start the local server.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+bun install --frozen-lockfile
 npm run dev
 ```
+
+The pitch path runs without Supabase credentials. Start at `/`, compare both
+shaker policies at `/subscribe`, and open the demo review at `/checkout`.
+For optional access to existing accounts, copy `.env.example` to `.env` and
+configure the project URLs and publishable key. Keep service-role keys out of
+client variables and version control.
+
+Run `npm run test`, `npm run lint`, and `npm run build` to verify changes.

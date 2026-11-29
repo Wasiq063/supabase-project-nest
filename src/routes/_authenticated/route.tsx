@@ -1,14 +1,17 @@
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
-import { supabase } from '@/integrations/supabase/client';
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { customerAuthConfigured } from "@/features/grito/auth-context";
+import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute('/_authenticated')({
+export const Route = createFileRoute("/_authenticated")({
   ssr: false,
-  beforeLoad: async ({ location }) => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      const next = location.pathname === '/checkout' ? 'checkout' : location.pathname === '/subscribe' ? 'subscribe' : 'account';
-      throw redirect({ to: '/auth', search: { next } });
+  beforeLoad: async () => {
+    if (customerAuthConfigured) {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (user) return;
     }
+    throw redirect({ to: "/auth" });
   },
   component: () => <Outlet />,
 });

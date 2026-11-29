@@ -13,7 +13,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
-import { CustomerAuthContext } from "@/features/grito/auth-context";
+import { customerAuthConfigured, CustomerAuthContext } from "@/features/grito/auth-context";
 
 function NotFoundComponent() {
   return (
@@ -80,14 +80,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Grito for Gym" },
-      { name: "description", content: "Shop Grito for Gym pea-protein shakes, creatine shakes, and reusable shaker bottles in Karachi." },
+      { title: "Grito for Gym | Campus shake pickup concept" },
+      {
+        name: "description",
+        content:
+          "Explore a proposed brown rice protein shake pickup service for Habib University students in Karachi. Live ordering is unavailable.",
+      },
       { name: "author", content: "Grito for Gym student team" },
       { property: "og:title", content: "Grito for Gym" },
-      { property: "og:description", content: "Pea-protein shakes for your routine. Shop single servings or explore a monthly plan." },
+      {
+        property: "og:description",
+        content:
+          "A concept prototype for campus shake pickup. Compare the proposed one-time and weekly options.",
+      },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       {
@@ -95,7 +102,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;650;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;650;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -121,10 +131,14 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
-  const [user, setUser] = useState<Awaited<ReturnType<typeof supabase.auth.getUser>>['data']['user']>(null);
+  const [user, setUser] =
+    useState<Awaited<ReturnType<typeof supabase.auth.getUser>>["data"]["user"]>(null);
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+    if (!customerAuthConfigured) return;
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
       if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
         router.invalidate();
