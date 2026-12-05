@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PrototypeLayout } from "@/features/grito/PrototypeLayout";
+import { PilotOrders } from "@/features/grito/PilotOrders";
 import { canViewAdminDemo } from "@/features/grito/demo-completion";
 import { getCustomerAccount, saveCustomerProfile } from "@/features/grito/store.functions";
 import { supabase } from "@/integrations/supabase/client";
@@ -94,11 +95,9 @@ function AccountPage() {
       <div className="store-flow">
         <header className="store-flow-heading">
           <h1>My account</h1>
-          <p>
-            Manage your existing contact details. Live ordering is unavailable in this concept
-            prototype.
-          </p>
+          <p>Track your pickup orders and manage your account.</p>
         </header>
+        <PilotOrders key={customer.id} userId={customer.id} />
         {loading && (
           <p role="status">
             <LoaderCircle aria-hidden="true" className="inline animate-spin" /> Loading your
@@ -153,7 +152,7 @@ function AccountPage() {
         <div className="store-flow-actions">
           {admin.data && (
             <Button asChild>
-              <Link to="/admin/orders">Admin demo</Link>
+              <Link to="/admin/orders">Pilot admin</Link>
             </Button>
           )}
           <Button variant="outline" disabled={signingOut || saving} onClick={signOut}>

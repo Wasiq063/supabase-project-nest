@@ -28,15 +28,25 @@ npm run dev
 ```
 
 Guests can compare shaker policies at `/subscribe` and review either choice at
-`/checkout`. The one-time flow includes a simulated completion. Live orders,
-payments, reservations, and fulfillment are unavailable. The weekly plan is
-available to explore while its price and schedule are undecided.
+`/checkout`. While pilot ordering is paused, the one-time flow offers a
+simulation that keeps only its latest completion time in the current browser tab.
 
-The demo keeps only its latest completion time in the current browser tab.
-A signed-in account with the existing Supabase `admin` role can see it under
-**My account → Admin demo** in that tab. Configure `.env` from `.env.example`
-for optional account access. Keep service-role keys out of client variables
-and version control.
+## Pilot orders
+
+1. Apply the repository migrations to the target Supabase project. The pilot
+   migration starts at PKR 300 with ordering paused and weekly pricing unset.
+2. Use Supabase Authentication to provision pilot accounts. Assign the existing
+   `admin` role in `public.user_roles` to the staff account using its Auth user ID.
+3. Sign in and open **My account → Pilot admin**. Set the shake price and, when
+   ready, enter the weekly price, serving count, and pickup schedule. Enable
+   pilot ordering after campus authorization and pickup preparations.
+4. Customers sign in to place orders and see updates under **My orders**.
+   Staff see all new pilot orders and can confirm, complete, or cancel them.
+
+Order prices and weekly details are saved with each order. A weekly order is
+a request for the displayed weekly plan. The app collects no online payment
+and creates no recurring billing. Legacy orders are separate from this pilot.
+Keep service-role keys out of client variables and version control.
 
 Run `npm run test`, `npm run lint`, and `npm run build` to verify changes.
 

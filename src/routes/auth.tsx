@@ -1,4 +1,4 @@
-import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,34 +6,29 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { customerAuthConfigured, useCustomerAuth } from "@/features/grito/auth-context";
 import { PrototypeLayout } from "@/features/grito/PrototypeLayout";
+import { parsePlanSearch } from "@/features/grito/store";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (
-    search: Record<string, unknown>,
-  ): { next?: "checkout" | "subscribe" | undefined } => ({
-    next:
-      search["next"] === "checkout" || search["next"] === "subscribe" ? search["next"] : undefined,
-  }),
-  beforeLoad: ({ search }) => {
-    if (search.next === "checkout") throw redirect({ to: "/checkout" });
-    if (search.next === "subscribe") throw redirect({ to: "/subscribe" });
-  },
-  head: () => ({ meta: [{ title: "Existing account sign-in | protogo" }] }),
+  validateSearch: parsePlanSearch,
+  head: () => ({ meta: [{ title: "Sign in | protogo" }] }),
   component: AuthPage,
 });
 
 function AuthPage() {
   const user = useCustomerAuth();
   const navigate = Route.useNavigate();
+  const { plan } = Route.useSearch();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (user) void navigate({ to: "/account", replace: true });
-  }, [navigate, user]);
+    if (!user) return;
+    if (plan) void navigate({ to: "/checkout", search: { plan }, replace: true });
+    else void navigate({ to: "/account", replace: true });
+  }, [navigate, plan, user]);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,11 +56,8 @@ function AuthPage() {
           <ArrowLeft aria-hidden="true" size={16} /> Back to the prototype
         </Link>
         <header className="store-flow-heading">
-          <h1>Existing account sign-in</h1>
-          <p>
-            You can explore the protogo prototype as a guest. Live ordering and new account
-            registration are unavailable.
-          </p>
+          <h1>Sign in to protogo</h1>
+          <p>Use your pilot account to place orders and see their status.</p>
         </header>
         {user ? (
           <p role="status">Opening your account…</p>

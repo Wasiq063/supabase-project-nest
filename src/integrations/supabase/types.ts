@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      pilot_catalog: {
+        Row: {
+          id: boolean
+          shake_price: number
+          weekly_price: number | null
+          weekly_terms: string | null
+          accepting_orders: boolean
+        }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
+      pilot_orders: {
+        Row: {
+          id: string
+          customer_id: string
+          request_id: string
+          plan: "one-time" | "weekly"
+          price: number
+          weekly_terms: string | null
+          status: "placed" | "confirmed" | "completed" | "cancelled"
+          created_at: string
+        }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       admin_users: {
         Row: {
           created_at: string
@@ -355,6 +382,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      save_pilot_catalog: {
+        Args: { single_price: number; plan_price: number | null; plan_terms: string | null; is_open: boolean }
+        Returns: undefined
+      }
+      place_pilot_order: {
+        Args: { selected_plan: string; shown_price: number; shown_terms: string | null; client_request_id: string }
+        Returns: string
+      }
+      update_pilot_order_status: {
+        Args: { order_id: string; old_status: string; new_status: string }
+        Returns: undefined
+      }
       create_customer_order: {
         Args: {
           p_delivery_location: string

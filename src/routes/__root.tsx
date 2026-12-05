@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Explore a proposed brown rice protein shake pickup service for Habib University students in Karachi. Live ordering is unavailable.",
+          "Explore brown rice protein shake pickup plans for Habib University students in Karachi.",
       },
       { name: "author", content: "protogo student team" },
       { property: "og:title", content: "protogo" },

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PrototypeLayout } from "@/features/grito/PrototypeLayout";
+import { priceLabel, useCatalog } from "@/features/grito/pilot";
 import { parsePlanSearch, plans, product } from "@/features/grito/store";
 
 export const Route = createFileRoute("/subscribe")({
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/subscribe")({
 function SubscribePage() {
   const { plan } = Route.useSearch();
   const navigate = Route.useNavigate();
+  const catalog = useCatalog();
   const selected = plan ? plans[plan] : null;
 
   return (
@@ -24,13 +26,13 @@ function SubscribePage() {
         <header className="store-flow-heading">
           <h1>Compare shake plans</h1>
           <p>
-            Both options use the proposed {product.name.toLowerCase()}. Live ordering is unavailable
-            in this concept prototype.
+            Both options use the {product.name.toLowerCase()}. Compare the price and shaker terms
+            before continuing.
           </p>
         </header>
 
         <fieldset className="store-plan-choices">
-          <legend>Choose an option to preview</legend>
+          <legend>Choose a shake plan</legend>
           <div className="plan-choice-grid">
             {(["one-time", "weekly"] as const).map((id) => {
               const option = plans[id];
@@ -46,7 +48,7 @@ function SubscribePage() {
                   />
                   <span>
                     <strong id={`${id}-name`}>{option.name}</strong>
-                    <span id={`${id}-price`}>{option.price}</span>
+                    <span id={`${id}-price`}>{priceLabel(catalog.data, id)}</span>
                     <span id={`${id}-shaker`}>{option.shaker}</span>
                   </span>
                 </label>
@@ -59,19 +61,21 @@ function SubscribePage() {
           {selected ? (
             <>
               <h2>{selected.name} selected</h2>
-              <p>{selected.pending}</p>
+              <p>
+                {plan === "weekly" && catalog.data?.weekly_terms
+                  ? catalog.data.weekly_terms
+                  : selected.pending}
+              </p>
             </>
           ) : (
-            <p>
-              Select either option to see what hasn’t been decided and continue to the demo review.
-            </p>
+            <p>Select either option to review it.</p>
           )}
         </div>
 
         {plan && (
           <Button asChild className="store-flow-cta">
             <Link to="/checkout" search={{ plan }}>
-              Review demo selection <ArrowRight aria-hidden="true" size={16} />
+              Review selection <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </Button>
         )}

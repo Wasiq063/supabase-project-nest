@@ -3,13 +3,15 @@ import { ArrowRight } from "lucide-react";
 import shakerImage from "@/assets/grito-shaker.jpg";
 import { Button } from "@/components/ui/button";
 import { PrototypeLayout } from "@/features/grito/PrototypeLayout";
-import { plans, product } from "@/features/grito/store";
+import { product } from "@/features/grito/store";
+import { priceLabel, useCatalog } from "@/features/grito/pilot";
 
 export const Route = createFileRoute("/")({
   component: Storefront,
 });
 
 function Storefront() {
+  const catalog = useCatalog();
   return (
     <PrototypeLayout>
       <section className="store-intro">
@@ -23,8 +25,13 @@ function Storefront() {
             campus gym in Karachi. One serving without the upfront cost of a full protein tub.
           </p>
           <p className="store-prototype-note">
-            <strong>Concept prototype.</strong> Live ordering is unavailable. University
-            authorization is pending.
+            {catalog.data?.accepting_orders ? (
+              <strong>Pilot orders are open for campus pickup.</strong>
+            ) : (
+              <>
+                <strong>Concept prototype.</strong> Live ordering is currently paused.
+              </>
+            )}
           </p>
           <Button asChild className="store-primary-cta">
             <Link to="/subscribe">
@@ -49,11 +56,12 @@ function Storefront() {
       <section className="store-range" id="product" aria-labelledby="product-title">
         <div className="store-section-heading">
           <h2 id="product-title">{product.name}</h2>
-          <p>
-            The team has yet to prepare, taste, or sell this shake. There are no confirmed paying
-            customers. The proposed one-tub pilot would test the first 20–30 paid shakes after
-            university approval.
-          </p>
+          {!catalog.data?.accepting_orders && (
+            <p>
+              The proposed one-tub pilot will test the first 20–30 paid shakes after university
+              approval.
+            </p>
+          )}
         </div>
         <dl className="store-product-facts">
           <div>
@@ -71,7 +79,7 @@ function Storefront() {
         </dl>
         <div className="store-product-actions">
           <p>
-            <strong>{product.price}</strong> — {product.priceContext}
+            <strong>{priceLabel(catalog.data, "one-time")}</strong>
           </p>
           <Button asChild variant="outline">
             <Link to="/subscribe" search={{ plan: "one-time" }}>
@@ -84,7 +92,7 @@ function Storefront() {
       <section className="store-plan-band">
         <div>
           <h2>Weekly subscribers may take a shaker home.</h2>
-          <p>{plans.weekly.price}.</p>
+          <p>{priceLabel(catalog.data, "weekly")}.</p>
         </div>
         <Button asChild variant="outline" className="store-plan-link">
           <Link to="/subscribe" search={{ plan: "weekly" }}>
