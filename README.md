@@ -43,6 +43,10 @@ simulation that keeps only its latest completion time in the current browser tab
 4. Customers sign in to place orders and see updates under **My orders**.
    Staff see all new pilot orders and can confirm, complete, or cancel them.
 
+In **Pilot admin → Shake options**, add or edit named one-time choices and
+their prices. Customers select a shake at checkout. Saved orders keep the
+name and price shown when the customer placed the order.
+
 Order prices and weekly details are saved with each order. A weekly order is
 a request for the displayed weekly plan. The app collects no online payment
 and creates no recurring billing. Legacy orders are separate from this pilot.

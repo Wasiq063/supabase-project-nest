@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PrototypeLayout } from "@/features/grito/PrototypeLayout";
 import { PilotOrders } from "@/features/grito/PilotOrders";
+import { ShakeOptionsAdmin } from "@/features/grito/ShakeOptionsAdmin";
 import { catalogKey, useCatalog, type Catalog } from "@/features/grito/pilot";
 import { canViewAdminDemo, readOneTimeDemo } from "@/features/grito/demo-completion";
 import { product } from "@/features/grito/store";
@@ -46,6 +47,7 @@ function PilotAdmin() {
           </div>
         )}
         {catalog.data && <CatalogForm catalog={catalog.data} />}
+        <ShakeOptionsAdmin />
         <PilotOrders userId={customer.id} admin />
         <details>
           <summary>Demo activity in this tab</summary>

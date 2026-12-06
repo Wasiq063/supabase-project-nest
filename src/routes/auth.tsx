@@ -6,11 +6,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { customerAuthConfigured, useCustomerAuth } from "@/features/grito/auth-context";
 import { PrototypeLayout } from "@/features/grito/PrototypeLayout";
-import { parsePlanSearch } from "@/features/grito/store";
+import { parseOrderSearch } from "@/features/grito/pilot";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: parsePlanSearch,
+  validateSearch: parseOrderSearch,
   head: () => ({ meta: [{ title: "Sign in | protogo" }] }),
   component: AuthPage,
 });
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const user = useCustomerAuth();
   const navigate = Route.useNavigate();
-  const { plan } = Route.useSearch();
+  const { plan, shake } = Route.useSearch();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -26,9 +26,9 @@ function AuthPage() {
 
   useEffect(() => {
     if (!user) return;
-    if (plan) void navigate({ to: "/checkout", search: { plan }, replace: true });
+    if (plan) void navigate({ to: "/checkout", search: { plan, shake }, replace: true });
     else void navigate({ to: "/account", replace: true });
-  }, [navigate, plan, user]);
+  }, [navigate, plan, shake, user]);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

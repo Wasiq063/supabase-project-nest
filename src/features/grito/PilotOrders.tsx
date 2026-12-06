@@ -69,7 +69,7 @@ export function PilotOrders({ userId, admin = false }: { userId: string; admin?:
           {orders.data.slice(0, pageSize).map((order) => (
             <li className="store-flow-note" key={order.id}>
               <h3 className="font-semibold">
-                {plans[order.plan].name} · PKR {order.price}
+                {order.shake_name ?? plans[order.plan].name} · PKR {order.price}
               </h3>
               <p>
                 Status: <strong>{statusLabels[order.status]}</strong>
