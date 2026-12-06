@@ -33,9 +33,7 @@ export function PrototypeLayout({ children }: { children: ReactNode }) {
 
       <footer className="store-footer">
         <span>protogo · Student concept in Karachi</span>
-        <Link to={user ? "/account" : "/auth"}>
-          {user ? "My account" : "Existing account sign-in"}
-        </Link>
+        <Link to={user ? "/account" : "/auth"}>{user ? "My account" : "Sign in"}</Link>
       </footer>
     </div>
   );
