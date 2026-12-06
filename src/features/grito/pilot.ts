@@ -1,10 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { customerAuthConfigured } from "./auth-context";
-import { plans, type PlanId } from "./store";
+import { parsePlanSearch, plans, type PlanId } from "./store";
+import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 
 export type Catalog = Tables<"pilot_catalog">;
+export type ShakeOption = Tables<"pilot_shake_options">;
 export type OrderStatus = Tables<"pilot_orders">["status"];
 
 export const statusLabels: Record<OrderStatus, string> = {
@@ -22,6 +24,28 @@ export const nextStatuses: Record<OrderStatus, OrderStatus[]> = {
 };
 
 export const catalogKey = ["pilot-catalog"] as const;
+export const shakeOptionsKey = ["pilot-shake-options"] as const;
+
+export function parseOrderSearch(search: Record<string, unknown>): {
+  plan?: PlanId | undefined;
+  shake?: string | undefined;
+} {
+  const { plan } = parsePlanSearch(search);
+  const shake = z.string().uuid().safeParse(search["shake"]);
+  return { plan, shake: plan === "one-time" && shake.success ? shake.data : undefined };
+}
+
+export function useShakeOptions() {
+  return useQuery({
+    queryKey: shakeOptionsKey,
+    enabled: customerAuthConfigured && typeof window !== "undefined",
+    queryFn: async () => {
+      const { data, error } = await supabase.from("pilot_shake_options").select("*").order("name");
+      if (error) throw error;
+      return data;
+    },
+  });
+}
 
 export function useCatalog() {
   return useQuery({

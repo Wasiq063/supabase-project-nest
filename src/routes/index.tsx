@@ -12,6 +12,7 @@ export const Route = createFileRoute("/")({
 
 function Storefront() {
   const catalog = useCatalog();
+  const orderingOpen = catalog.isSuccess && catalog.data.accepting_orders;
   return (
     <PrototypeLayout>
       <section className="store-intro">
@@ -25,8 +26,12 @@ function Storefront() {
             campus gym in Karachi. One serving without the upfront cost of a full protein tub.
           </p>
           <p className="store-prototype-note">
-            {catalog.data?.accepting_orders ? (
+            {orderingOpen ? (
               <strong>Pilot orders are open for campus pickup.</strong>
+            ) : catalog.isError ? (
+              <strong>Online ordering is temporarily unavailable.</strong>
+            ) : catalog.isLoading ? (
+              <>Checking pickup availability…</>
             ) : (
               <>
                 <strong>Concept prototype.</strong> Live ordering is currently paused.
@@ -34,9 +39,15 @@ function Storefront() {
             )}
           </p>
           <Button asChild className="store-primary-cta">
-            <Link to="/subscribe">
-              Compare plans <ArrowRight aria-hidden="true" size={17} />
-            </Link>
+            {orderingOpen ? (
+              <Link to="/checkout" search={{ plan: "one-time" }}>
+                Order a shake <ArrowRight aria-hidden="true" size={17} />
+              </Link>
+            ) : (
+              <Link to="/subscribe">
+                Compare plans <ArrowRight aria-hidden="true" size={17} />
+              </Link>
+            )}
           </Button>
         </div>
         <figure className="store-intro-figure">
@@ -95,9 +106,15 @@ function Storefront() {
           <p>{priceLabel(catalog.data, "weekly")}.</p>
         </div>
         <Button asChild variant="outline" className="store-plan-link">
-          <Link to="/subscribe" search={{ plan: "weekly" }}>
-            Explore weekly option <ArrowRight aria-hidden="true" size={17} />
-          </Link>
+          {orderingOpen && catalog.data.weekly_price != null ? (
+            <Link to="/checkout" search={{ plan: "weekly" }}>
+              Order weekly plan <ArrowRight aria-hidden="true" size={17} />
+            </Link>
+          ) : (
+            <Link to="/subscribe" search={{ plan: "weekly" }}>
+              Explore weekly option <ArrowRight aria-hidden="true" size={17} />
+            </Link>
+          )}
         </Button>
       </section>
     </PrototypeLayout>

@@ -14,6 +14,12 @@ export type Database = {
   }
   public: {
     Tables: {
+      pilot_shake_options: {
+        Row: { id: string; name: string; price: number }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       pilot_catalog: {
         Row: {
           id: boolean
@@ -32,6 +38,7 @@ export type Database = {
           customer_id: string
           request_id: string
           plan: "one-time" | "weekly"
+          shake_name: string | null
           price: number
           weekly_terms: string | null
           status: "placed" | "confirmed" | "completed" | "cancelled"
@@ -382,6 +389,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      save_pilot_shake_option: {
+        Args: { option_id: string | null; option_name: string; option_price: number }
+        Returns: undefined
+      }
+      place_pilot_shake_order: {
+        Args: { option_id: string; shown_name: string; shown_price: number; client_request_id: string }
+        Returns: string
+      }
       save_pilot_catalog: {
         Args: { single_price: number; plan_price: number | null; plan_terms: string | null; is_open: boolean }
         Returns: undefined
